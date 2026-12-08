@@ -1,0 +1,81 @@
+@page
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="top-actions">
+    <a href="/" class="btn btn-outline">&larr; Back to Home</a>
+</div>
+
+<div class="card-box medium">
+    <h1 class="form-title">Edit Profile</h1>
+
+    <form id="profile-form" novalidate>
+        <div class="field">
+            <div class="profile-photo">
+                <img id="photo-preview" src="~/img/avatar.svg" data-fallback="/img/avatar.svg" alt="Profile photo" />
+                <div>
+                    <button type="button" class="btn btn-outline btn-sm" id="change-photo-btn">📷 Change Photo</button>
+                    <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden />
+                    <small class="hint">Format: JPG, PNG. Max size: 2MB.</small>
+                    <small class="field-error"></small>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="sub-title">Personal Information</h2>
+        <div class="field">
+            <label for="username">Username <span class="req-note">* Cannot be changed</span></label>
+            <input type="text" id="username" disabled />
+        </div>
+        <div class="row">
+            <div class="field">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" maxlength="50" />
+                <small class="field-error"></small>
+            </div>
+            <div class="field">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" maxlength="50" />
+                <small class="field-error"></small>
+            </div>
+        </div>
+        <div class="field">
+            <label for="phoneNumber">Phone Number</label>
+            <input type="text" id="phoneNumber" name="phoneNumber" inputmode="numeric" maxlength="20" />
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="3" maxlength="255"></textarea>
+            <small class="field-error"></small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="profile-btn">Save Profile Changes</button>
+    </form>
+
+    <hr class="divider" />
+
+    <form id="password-form" novalidate>
+        <h2 class="sub-title">Reset Password</h2>
+        <div class="field">
+            <label for="currentPassword">Current Password</label>
+            <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter your current password" autocomplete="current-password" />
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword" name="newPassword" maxlength="100" placeholder="Enter new password" autocomplete="new-password" />
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="confirmNewPassword">Confirm New Password</label>
+            <input type="password" id="confirmNewPassword" name="confirmNewPassword" maxlength="100" placeholder="Re-type new password" autocomplete="new-password" />
+            <small class="field-error"></small>
+        </div>
+        <button type="submit" class="btn btn-dark btn-block" id="password-btn">Update Password</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/profile.js" asp-append-version="true"></script>
+}

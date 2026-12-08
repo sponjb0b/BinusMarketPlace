@@ -1,0 +1,12 @@
+@page "{id:int}"
+@{
+    ViewData["Title"] = "Product Detail";
+}
+
+<div id="detail-root" data-id="@RouteData.Values["id"]">
+    <p class="empty">Loading...</p>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/product-detail.js" asp-append-version="true"></script>
+}

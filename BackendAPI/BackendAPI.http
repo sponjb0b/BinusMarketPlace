@@ -1,0 +1,22 @@
+@host = http://localhost:5019
+@token = paste-token-from-login
+
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "username": "steven_alokie25", "password": "Password123" }
+
+###
+
+GET {{host}}/api/v1/products?page=1&pageSize=8
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/v1/products/mine
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/v1/notifications
+Authorization: Bearer {{token}}

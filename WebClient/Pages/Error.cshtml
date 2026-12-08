@@ -1,0 +1,16 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+    ViewData["Access"] = "public";
+}
+
+<div class="card-box narrow">
+    <h1 class="form-title">Error</h1>
+    <p>An error occurred while processing your request.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+    }
+    <a href="/" class="btn btn-primary btn-block">Back to Home</a>
+</div>

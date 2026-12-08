@@ -1,0 +1,28 @@
+@page
+@{
+    ViewData["Title"] = "Login";
+    ViewData["Access"] = "guest";
+}
+
+<div class="card-box narrow">
+    <h1 class="form-title">Login to BM</h1>
+    <form id="login-form" novalidate>
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter username" autocomplete="username" />
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="current-password" />
+            <small class="field-error"></small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="login-btn">Login</button>
+        <div class="or">or</div>
+        <a href="/Register" class="btn btn-outline btn-block">Register New Account</a>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/login.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,29 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Editor settings
+.vscode/
+
+# Not part of the app: assignment reference material and dev-only tooling
+UIScreenshots/
+BinusMarketPlace_ITBootcamp_Advance_2027.pdf
+REQUIREMENTS.md
+tests/
+__pycache__/
+
+# Runtime uploads: keep only the seed images referenced by Database/BinusMarketplace.sql
+BackendAPI/wwwroot/uploads/**/*
+!BackendAPI/wwwroot/uploads/*/
+!BackendAPI/wwwroot/uploads/**/seed-*
+
+# Local secrets / overrides
+appsettings.*.local.json
+*.env
+
+# OS files
+Thumbs.db
+.DS_Store

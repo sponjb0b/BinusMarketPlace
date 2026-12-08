@@ -1,0 +1,41 @@
+@page
+@{
+    ViewData["Title"] = "Create New Listing";
+}
+
+<div class="top-actions">
+    <a href="/#my-listings" class="btn btn-outline">&larr; Cancel</a>
+</div>
+
+<div class="card-box medium">
+    <h1 class="form-title">Create New Listing</h1>
+    <form id="create-form" novalidate>
+        <div class="field">
+            <label for="images">Upload Photos (Min 1, Max 10)</label>
+            <input type="file" id="images" name="images" multiple accept=".jpg,.jpeg,.png,image/jpeg,image/png" />
+            <small class="hint">Format: JPG, PNG</small>
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="name">Item Name</label>
+            <input type="text" id="name" name="name" maxlength="100" placeholder="e.g. Mechanical Keyboard" />
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="price">Price (IDR)</label>
+            <input type="text" id="price" name="price" inputmode="numeric" maxlength="15" placeholder="0.00" />
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="description">Description <span class="counter" data-counter-for="description"></span></label>
+            <textarea id="description" name="description" rows="5" maxlength="2000" placeholder="Describe the item's condition, features, etc."></textarea>
+            <small class="field-error"></small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Submit Listing</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/product-form.js" asp-append-version="true"></script>
+    <script src="~/js/pages/product-create.js" asp-append-version="true"></script>
+}

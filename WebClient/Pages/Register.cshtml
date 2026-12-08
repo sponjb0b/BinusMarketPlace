@@ -1,0 +1,71 @@
+@page
+@{
+    ViewData["Title"] = "Register";
+    ViewData["Access"] = "guest";
+}
+
+<div class="card-box medium">
+    <h1 class="form-title">Register Account</h1>
+    <form id="register-form" novalidate>
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" maxlength="50" autocomplete="username" />
+            <small class="field-error"></small>
+        </div>
+        <div class="row">
+            <div class="field">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" maxlength="50" autocomplete="given-name" />
+                <small class="field-error"></small>
+            </div>
+            <div class="field">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" maxlength="50" autocomplete="family-name" />
+                <small class="field-error"></small>
+            </div>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" maxlength="100" autocomplete="new-password" />
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="confirmPassword">Re-type Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" maxlength="100" autocomplete="new-password" />
+            <small class="field-error"></small>
+        </div>
+        <div class="row">
+            <div class="field">
+                <label for="birthDate">Birth of Date (BOD)</label>
+                <input type="date" id="birthDate" name="birthDate" />
+                <small class="field-error"></small>
+            </div>
+            <div class="field">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+                <small class="field-error"></small>
+            </div>
+        </div>
+        <div class="field">
+            <label for="phoneNumber">Phone Number</label>
+            <input type="text" id="phoneNumber" name="phoneNumber" inputmode="numeric" maxlength="20" autocomplete="tel" />
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" maxlength="255" rows="3"></textarea>
+            <small class="field-error"></small>
+        </div>
+        <div class="btn-stack">
+            <button type="submit" class="btn btn-primary btn-block" id="register-btn">Register</button>
+            <a href="/Login" class="btn btn-outline btn-block">Back to Login</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/register.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,27 @@
+@page
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="home-section" id="my-listings">
+    <div class="section-head">
+        <h2 class="section-title">My Listings</h2>
+        <a href="/Products/Create" class="btn btn-primary">+ Create Listing</a>
+    </div>
+    <input type="search" class="search" placeholder="Search in My Listings..." aria-label="Search in My Listings" data-search />
+    <div class="grid" data-grid></div>
+    <div class="pagination" data-pagination></div>
+</section>
+
+<section class="home-section" id="marketplace">
+    <div class="section-head">
+        <h2 class="section-title">Marketplace</h2>
+    </div>
+    <input type="search" class="search" placeholder="Search items in Marketplace..." aria-label="Search items in Marketplace" data-search />
+    <div class="grid" data-grid></div>
+    <div class="pagination" data-pagination></div>
+</section>
+
+@section Scripts {
+    <script src="~/js/pages/home.js" asp-append-version="true"></script>
+}

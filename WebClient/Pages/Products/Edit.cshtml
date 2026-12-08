@@ -1,0 +1,46 @@
+@page "{id:int}"
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="top-actions">
+    <a href="/#my-listings" class="btn btn-outline">&larr; Back to My Listings</a>
+</div>
+
+<div class="card-box medium" id="edit-root" data-id="@RouteData.Values["id"]">
+    <h1 class="form-title">Edit Product Information</h1>
+    <form id="edit-form" novalidate hidden>
+        <div class="field">
+            <label>Manage Photos (Max 10)</label>
+            <div class="photo-grid" id="photo-grid"></div>
+            <input type="file" id="photo-input" name="images" multiple accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden />
+            <small class="hint">Click the X to delete a photo, or click "+ Add Photo" to upload more.</small>
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="name">Item Name</label>
+            <input type="text" id="name" name="name" maxlength="100" />
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="price">Price (IDR)</label>
+            <input type="text" id="price" name="price" inputmode="numeric" maxlength="15" />
+            <small class="field-error"></small>
+        </div>
+        <div class="field">
+            <label for="description">Description <span class="counter" data-counter-for="description"></span></label>
+            <textarea id="description" name="description" rows="10" maxlength="2000"></textarea>
+            <small class="field-error"></small>
+        </div>
+        <div class="btn-row">
+            <button type="submit" class="btn btn-primary btn-block" id="save-btn">Save Changes</button>
+            <a class="btn btn-outline btn-block" id="cancel-btn" href="/#my-listings">Cancel</a>
+        </div>
+    </form>
+    <p class="empty" id="edit-loading">Loading...</p>
+</div>
+
+@section Scripts {
+    <script src="~/js/pages/product-form.js" asp-append-version="true"></script>
+    <script src="~/js/pages/product-edit.js" asp-append-version="true"></script>
+}
